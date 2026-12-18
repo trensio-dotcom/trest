@@ -22,7 +22,9 @@
   <style>
     :root {
       --black: #0b0b0b;
+      --dark: #2f3437;
       --gold: #e0a831;
+      --green: #00ff00;
       --white: #fff;
       --grey: #f4f4f4;
       --border: #e7e7e7;
@@ -39,7 +41,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 96px;
+      scroll-padding-top: 90px;
     }
 
     body {
@@ -53,13 +55,13 @@
       font: inherit;
     }
 
-    a {
-      color: inherit;
-    }
-
     img {
       display: block;
       max-width: 100%;
+    }
+
+    a {
+      color: inherit;
     }
 
     [hidden] {
@@ -89,20 +91,22 @@
       border: 0;
     }
 
-    /* ---------- HEADER ---------- */
+    /* ---------- HEADER (same as homepage) ---------- */
 
-    .site-header {
+    header {
       position: fixed;
-      inset: 0 0 auto;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 72px;
-      padding: 0 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
       background: var(--white);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 5%;
       z-index: 1000;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
     }
 
     .logo {
@@ -110,38 +114,100 @@
     }
 
     .logo img {
-      width: auto;
       height: 42px;
+      width: auto;
     }
 
-    .desktop-nav {
+    nav.desktop {
       display: flex;
       align-items: center;
       gap: 26px;
     }
 
-    .desktop-nav a {
-      position: relative;
-      padding: 6px 0;
+    nav.desktop a {
+      color: var(--black);
+      text-decoration: none;
       font-size: 0.95rem;
       font-weight: 500;
-      text-decoration: none;
+      position: relative;
+      padding: 6px 0;
     }
 
-    .desktop-nav a::after {
+    nav.desktop a::after {
       content: "";
       position: absolute;
       left: 0;
       bottom: 0;
-      width: 0;
       height: 2px;
-      background: var(--gold);
+      width: 0;
+      background: var(--black);
       transition: width 0.3s;
     }
 
-    .desktop-nav a:hover::after,
-    .desktop-nav a[aria-current="page"]::after {
+    nav.desktop a:hover::after,
+    nav.desktop a[aria-current="page"]::after {
       width: 100%;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown-toggle i {
+      font-size: 0.7rem;
+      transition: transform 0.3s;
+    }
+
+    .dropdown:hover .dropdown-toggle i,
+    .dropdown:focus-within .dropdown-toggle i {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      background: var(--white);
+      min-width: 280px;
+      padding: 12px 0;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    nav.desktop .dropdown-menu a {
+      display: block;
+      padding: 16px 32px;
+      font-size: 0.95rem;
+      text-align: center;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    nav.desktop .dropdown-menu a::after {
+      display: none;
+    }
+
+    nav.desktop .dropdown-menu a:last-child {
+      border: none;
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--grey);
     }
 
     .header-right {
@@ -151,26 +217,29 @@
     }
 
     .account-icon {
+      color: var(--black);
       font-size: 1.25rem;
       text-decoration: none;
+      transition: color 0.3s, transform 0.3s;
     }
 
     .account-icon:hover {
-      color: #946600;
+      color: var(--gold);
+      transform: scale(1.1);
     }
 
     .btn-connect {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 30px;
-      border: 0;
       background: var(--black);
       color: var(--white);
-      font-size: 0.9rem;
+      border: none;
+      padding: 13px 30px;
       font-weight: 600;
-      letter-spacing: 0.5px;
+      font-size: 0.9rem;
       text-decoration: none;
+      letter-spacing: 0.5px;
       transition: background 0.3s, color 0.3s;
     }
 
@@ -183,51 +252,39 @@
       display: none;
       flex-direction: column;
       gap: 5px;
-      padding: 6px;
-      border: 0;
-      background: transparent;
+      background: none;
+      border: none;
       cursor: pointer;
+      padding: 6px;
     }
 
     .hamburger span {
       width: 24px;
-      height: 2px;
+      height: 1.6px;
       background: var(--black);
+      display: block;
     }
 
-    /* ---------- MOBILE NAVIGATION ---------- */
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      visibility: hidden;
-      transition: 0.3s;
-      z-index: 1050;
-    }
-
-    .overlay.show {
-      opacity: 1;
-      visibility: visible;
-    }
+    /* ---------- MOBILE SIDEBAR (same as homepage) ---------- */
 
     .mobile-sidebar {
       position: fixed;
       top: 0;
       right: 0;
-      width: 90%;
-      max-width: 360px;
       height: 100vh;
       height: 100dvh;
-      padding: 28px 26px;
+      width: 90%;
+      max-width: 360px;
       background: var(--white);
-      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.15);
-      overflow-y: auto;
+      z-index: 1100;
       transform: translateX(100%);
       visibility: hidden;
-      transition: transform 0.35s, visibility 0.35s;
-      z-index: 1100;
+      transition: transform 0.4s, visibility 0.4s;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.15);
     }
 
     .mobile-sidebar.open {
@@ -235,30 +292,79 @@
       visibility: visible;
     }
 
-    .close-menu {
-      display: block;
-      margin: 0 0 26px auto;
-      padding: 6px;
-      border: 0;
-      background: transparent;
+    .close-btn {
+      align-self: flex-end;
+      background: none;
+      border: none;
       font-size: 1.4rem;
       cursor: pointer;
+      margin-bottom: 24px;
     }
 
     .mobile-sidebar nav {
       display: flex;
       flex-direction: column;
+      gap: 4px;
     }
 
     .mobile-sidebar nav a {
-      padding: 15px 8px;
-      border-bottom: 1px solid #eee;
-      font-weight: 500;
+      color: var(--black);
       text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 14px 10px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .mobile-sidebar nav a[aria-current="page"] {
       color: #946600;
+    }
+
+    .mobile-sidebar nav a i {
+      font-size: 0.75rem;
+      color: #999;
+    }
+
+    .mobile-sidebar .sub-links {
+      display: none;
+      flex-direction: column;
+      padding-left: 16px;
+    }
+
+    .mobile-sidebar .sub-links a {
+      font-size: 0.9rem;
+      color: #555;
+      border: none;
+      padding: 9px 10px;
+    }
+
+    .mobile-sidebar .sub-links.open {
+      display: flex;
+    }
+
+    .mobile-sidebar .btn-connect {
+      width: 100%;
+      margin-top: 26px;
+      padding: 16px;
+      font-size: 1rem;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1050;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
     }
 
     /* ---------- PAGE INTRO ---------- */
@@ -623,27 +729,21 @@
       flex-shrink: 0;
     }
 
-    /* ---------- FOOTER ---------- */
+    /* ---------- FOOTER (same as homepage) ---------- */
 
     footer {
-      padding: 54px 7% 24px;
       background: var(--black);
       color: var(--white);
-    }
-
-    .footer-inner {
-      max-width: 1200px;
-      margin-inline: auto;
+      padding: 64px 7% 26px;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns:
         minmax(0, 1.4fr)
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-      gap: 36px;
-      margin-bottom: 34px;
+        repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      margin-bottom: 36px;
     }
 
     .footer-grid > div {
@@ -663,38 +763,44 @@
     }
 
     .footer-description {
+      width: 100%;
       color: #aaa;
       font-size: 0.875rem;
-      font-weight: 300;
       line-height: 1.75;
+      font-weight: 300;
       overflow-wrap: anywhere;
     }
 
     .footer-grid h4 {
-      margin-bottom: 15px;
       font-size: 0.95rem;
+      margin-bottom: 14px;
       letter-spacing: 1px;
     }
 
-    .footer-links {
+    .footer-grid ul {
       list-style: none;
     }
 
-    .footer-links li + li {
-      margin-top: 10px;
+    .footer-grid ul li {
+      margin-bottom: 10px;
     }
 
-    .footer-links a {
+    .footer-grid ul li:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer-grid ul a {
       color: #aaa;
-      font-size: 0.85rem;
       text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
     }
 
-    .footer-links a:hover {
+    .footer-grid ul a:hover {
       color: var(--gold);
     }
 
-    /* ---------- SUBSCRIPTION ---------- */
+    /* ---------- SUBSCRIBE ---------- */
 
     .footer-newsletter {
       width: 100%;
@@ -707,6 +813,7 @@
       display: flex;
       align-items: stretch;
       width: 100%;
+      max-width: 100%;
       min-width: 0;
       height: 44px;
       border: 1px solid #333;
@@ -743,7 +850,7 @@
       background: var(--gold);
       color: var(--white);
       cursor: pointer;
-      transition: 0.3s;
+      transition: background 0.3s, color 0.3s;
     }
 
     .subscribe-form button:hover {
@@ -760,10 +867,35 @@
       outline-offset: -3px;
     }
 
-    .subscribe-message {
-      margin-top: 10px;
+    .subscribe-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 12px;
       color: #aaa;
-      font-size: 0.76rem;
+      font-size: 0.73rem;
+      line-height: 1.7;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .subscribe-consent input {
+      flex: 0 0 16px;
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      accent-color: var(--gold);
+    }
+
+    .subscribe-consent span {
+      min-width: 0;
+    }
+
+    .subscribe-help,
+    .subscribe-message {
+      margin-top: 8px;
+      color: #888;
+      font-size: 0.7rem;
       line-height: 1.7;
     }
 
@@ -771,46 +903,51 @@
       display: none;
     }
 
+    /* ---------- SOCIAL LINKS ---------- */
+
     .social-icons {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      margin-top: 6px;
     }
 
     .social-icons a {
-      display: grid;
-      place-items: center;
       flex: 0 0 38px;
       width: 38px;
       height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid #333;
       color: #aaa;
+      font-size: 1rem;
       text-decoration: none;
       transition: 0.3s;
     }
 
     .social-icons a:hover {
-      border-color: var(--gold);
       background: var(--gold);
       color: var(--black);
-      transform: translateY(-3px);
+      border-color: var(--gold);
+      transform: translateY(-4px);
     }
 
     .footer-bottom {
+      border-top: 1px solid #222;
+      padding-top: 22px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 22px;
-      border-top: 1px solid #222;
+      gap: 12px;
       color: #777;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
 
     /* ---------- RESPONSIVE ---------- */
 
     @media (max-width: 960px) {
-      .desktop-nav {
+      nav.desktop {
         display: none;
       }
 
@@ -845,17 +982,25 @@
         margin-inline: auto;
       }
 
-      .social-icons {
-        justify-content: center;
-      }
-
       .footer-bottom {
         justify-content: center;
         text-align: center;
       }
+
+      .social-icons {
+        justify-content: center;
+      }
+
+      footer {
+        padding: 48px 7% 24px;
+      }
     }
 
     @media (max-width: 600px) {
+      header {
+        padding: 0 5%;
+      }
+
       .logo img {
         height: 34px;
       }
@@ -924,10 +1069,6 @@
         margin-top: 34px;
         padding: 24px;
       }
-
-      footer {
-        padding-top: 44px;
-      }
     }
 
     @media (max-width: 360px) {
@@ -942,6 +1083,10 @@
       .btn-connect {
         padding: 10px 12px;
         font-size: 0.75rem;
+      }
+
+      .account-icon {
+        font-size: 1.15rem;
       }
 
       .hamburger {
@@ -974,14 +1119,28 @@
 
 <body>
   <!-- HEADER -->
-  <header class="site-header">
+  <header>
     <a href="index.html" class="logo" aria-label="Trensio home">
       <img src="trensio.png" alt="Trensio" />
     </a>
 
-    <nav class="desktop-nav" aria-label="Main navigation">
+    <nav class="desktop" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="updates.html" aria-current="page">Updates</a>
+
+      <div class="dropdown">
+        <a href="#rise" class="dropdown-toggle">
+          Main
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </a>
+
+        <div class="dropdown-menu">
+          <a href="connect.html">Rise Together</a>
+          <a href="#other">Other Areas</a>
+          <a href="admin-login.html">Administrator</a>
+        </div>
+      </div>
+
       <a href="portfolio.html">Portfolio</a>
       <a href="index.html#about">About</a>
     </nav>
@@ -995,12 +1154,14 @@
         <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
       </a>
 
-      <a href="connect.html" class="btn-connect">Connect</a>
+      <a href="connect.html" class="btn-connect">
+        <span>Connect</span>
+      </a>
 
       <button
-        type="button"
         class="hamburger"
         id="hamburger"
+        type="button"
         aria-label="Open navigation"
         aria-controls="mobileSidebar"
         aria-expanded="false"
@@ -1012,7 +1173,7 @@
     </div>
   </header>
 
-  <!-- MOBILE MENU -->
+  <!-- MOBILE SIDEBAR -->
   <div class="overlay" id="overlay"></div>
 
   <aside
@@ -1023,9 +1184,9 @@
     inert
   >
     <button
+      class="close-btn"
+      id="closeSidebar"
       type="button"
-      class="close-menu"
-      id="closeMenu"
       aria-label="Close navigation"
     >
       <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -1034,11 +1195,30 @@
     <nav aria-label="Mobile main navigation">
       <a href="index.html">Home</a>
       <a href="updates.html" aria-current="page">Updates</a>
+
+      <a
+        href="#mainSubLinks"
+        id="mainToggle"
+        aria-controls="mainSubLinks"
+        aria-expanded="false"
+      >
+        Main
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </a>
+
+      <div class="sub-links" id="mainSubLinks">
+        <a href="connect.html">Rise Together</a>
+        <a href="#other">Other Areas</a>
+        <a href="admin-login.html">Administrator</a>
+      </div>
+
       <a href="portfolio.html">Portfolio</a>
       <a href="index.html#about">About</a>
-      <a href="connect.html">Connect</a>
-      <a href="admin-login.html">Administrator</a>
     </nav>
+
+    <a href="connect.html" class="btn-connect">
+      <span>Connect</span>
+    </a>
   </aside>
 
   <main>
@@ -1090,10 +1270,7 @@
             data-filter="training"
             aria-pressed="false"
           >
-            <i
-              class="fa-solid fa-graduation-cap"
-              aria-hidden="true"
-            ></i>
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
             Courses &amp; Training
           </button>
 
@@ -1103,10 +1280,7 @@
             data-filter="opportunities"
             aria-pressed="false"
           >
-            <i
-              class="fa-regular fa-lightbulb"
-              aria-hidden="true"
-            ></i>
+            <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>
             Opportunities
           </button>
         </div>
@@ -1159,10 +1333,7 @@
 
           <ul class="announcement-points">
             <li>
-              <i
-                class="fa-solid fa-graduation-cap"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
               <span>
                 Ask about the subjects covered and the skills
                 you can learn.
@@ -1170,10 +1341,7 @@
             </li>
 
             <li>
-              <i
-                class="fa-regular fa-calendar"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-regular fa-calendar" aria-hidden="true"></i>
               <span>
                 Confirm the training dates, schedule and
                 registration deadline.
@@ -1181,10 +1349,7 @@
             </li>
 
             <li>
-              <i
-                class="fa-solid fa-location-dot"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
               <span>
                 Contact Trensio for the venue or learning format
                 and participation requirements.
@@ -1201,10 +1366,7 @@
           <div class="button-row">
             <a href="connect.html#enquiry" class="button">
               Enquire About Training
-              <i
-                class="fa-solid fa-arrow-right"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
 
             <a
@@ -1279,10 +1441,7 @@
 
                 <a href="connect.html#enquiry" class="text-link">
                   Ask About This Course
-                  <i
-                    class="fa-solid fa-arrow-right"
-                    aria-hidden="true"
-                  ></i>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>
               </div>
             </details>
@@ -1326,10 +1485,7 @@
 
                 <a href="connect.html#enquiry" class="text-link">
                   Ask About the Workshop
-                  <i
-                    class="fa-solid fa-arrow-right"
-                    aria-hidden="true"
-                  ></i>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>
               </div>
             </details>
@@ -1373,10 +1529,7 @@
 
                 <a href="connect.html#enquiry" class="text-link">
                   Ask About the Program
-                  <i
-                    class="fa-solid fa-arrow-right"
-                    aria-hidden="true"
-                  ></i>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>
               </div>
             </details>
@@ -1404,111 +1557,154 @@
   </main>
 
   <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img
-            src="trensio1.png"
-            alt="Trensio"
-            class="footer-logo"
-            loading="lazy"
-          />
+  <footer id="rise">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img
+          src="trensio1.png"
+          alt="Trensio"
+          class="footer-logo"
+          loading="lazy"
+        />
 
-          <p class="footer-description">
-            Trensio — We rise by raising others. Empowering people
-            through skills, technology, creativity and opportunity.
+        <p class="footer-description">
+          Trensio — We rise by raising others. Empowering people
+          through skills, technology, creativity and opportunity.
+        </p>
+
+        <div class="footer-newsletter">
+          <form
+            class="subscribe-form"
+            id="subscribeForm"
+            action="https://script.google.com/macros/s/AKfycbzp1jbC_XWtMtmjwIUDBqJBIxG0ZJARWyYSYBtBzWrr1-VCVfBb0iRfS7-AXo-KxilrsA/exec"
+            method="post"
+            target="_blank"
+            aria-describedby="subscriptionNotice subscribeMessage"
+          >
+            <label class="sr-only" for="subscribeEmail">
+              Email address for twice-weekly updates
+            </label>
+
+            <input
+              type="email"
+              id="subscribeEmail"
+              name="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+
+            <button
+              type="submit"
+              aria-label="Subscribe to Trensio reminders"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+            </button>
+          </form>
+
+          <label class="subscribe-consent">
+            <input
+              type="checkbox"
+              name="consent"
+              value="yes"
+              form="subscribeForm"
+              required
+            />
+
+            <span>
+              I agree to receive Trensio reminders twice a week.
+              I can unsubscribe at any time.
+            </span>
+          </label>
+
+          <p class="subscribe-help" id="subscriptionNotice">
+            A confirmation email will be sent. Subscription
+            confirmation opens in a new tab.
           </p>
 
-          <div class="footer-newsletter">
-            <form class="subscribe-form" id="subscribeForm">
-              <label class="sr-only" for="subscribeEmail">
-                Email address for updates
-              </label>
-
-              <input
-                type="email"
-                id="subscribeEmail"
-                name="email"
-                placeholder="Enter your email"
-                autocomplete="email"
-                aria-describedby="subscribeMessage"
-                required
-              />
-
-              <button type="submit" aria-label="Subscribe to updates">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m22 2-7 20-4-9-9-4Z" />
-                  <path d="M22 2 11 13" />
-                </svg>
-              </button>
-            </form>
-
-            <p
-              class="subscribe-message"
-              id="subscribeMessage"
-              role="status"
-              aria-live="polite"
-            ></p>
-          </div>
-        </div>
-
-        <div>
-          <h4>Quick Links</h4>
-
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#about">About</a></li>
-            <li><a href="portfolio.html">Portfolio</a></li>
-            <li><a href="updates.html">Updates</a></li>
-            <li><a href="connect.html">Connect</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Follow Us</h4>
-
-          <div class="social-icons">
-            <a
-              href="https://www.facebook.com/profile.php?id=61586705475922"
-              aria-label="Facebook"
-            >
-              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-            </a>
-
-            <a href="https://signal.org/install" aria-label="Signal">
-              <i class="fa-solid fa-comment" aria-hidden="true"></i>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/emmanuel-kamtima-0aa91b33a"
-              aria-label="LinkedIn"
-            >
-              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
-            </a>
-
-            <a
-              href="https://www.tiktok.com/@emmanuelkamtima"
-              aria-label="TikTok"
-            >
-              <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
-            </a>
-          </div>
+          <p
+            class="subscribe-message"
+            id="subscribeMessage"
+            role="status"
+            aria-live="polite"
+          ></p>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 Trensio. All rights reserved.</span>
-        <span>We Rise by Raising Others</span>
+      <div>
+        <h4>Quick Links</h4>
+
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="updates.html">Updates</a></li>
+          <li><a href="connect.html">Connect</a></li>
+        </ul>
       </div>
+
+      <div id="other">
+        <h4>Our Areas</h4>
+
+        <ul>
+          <li><a href="admin-login.html">Administrator</a></li>
+          <li><a href="connect.html">Rise Together</a></li>
+          <li><a href="portfolio.html">Other Areas</a></li>
+          <li><a href="updates.html">Courses &amp; Trainings</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Follow Us</h4>
+
+        <div class="social-icons">
+          <a
+            href="https://www.facebook.com/profile.php?id=61586705475922"
+            aria-label="Facebook"
+          >
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+          </a>
+
+          <a href="https://signal.org/install" aria-label="Signal">
+            <i class="fa-solid fa-comment" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/emmanuel-kamtima-0aa91b33a"
+            aria-label="LinkedIn"
+          >
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+
+          <a href="#" aria-label="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@emmanuelkamtima"
+            aria-label="TikTok"
+          >
+            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Trensio. All rights reserved.</span>
+      <span>We Rise by Raising Others</span>
     </div>
   </footer>
 
@@ -1575,8 +1771,7 @@
       const target = document.getElementById(id);
       if (!target || !target.classList.contains("update-card")) return;
 
-      const allButton = document.querySelector('[data-filter="all"]');
-      allButton.click();
+      document.querySelector('[data-filter="all"]').click();
 
       const details = target.querySelector("details");
 
@@ -1588,16 +1783,18 @@
     openLinkedStory();
     window.addEventListener("hashchange", openLinkedStory);
 
-    /* ---------- MOBILE MENU ---------- */
+    /* ---------- MOBILE SIDEBAR (same as homepage) ---------- */
 
     const sidebar = document.getElementById("mobileSidebar");
     const overlay = document.getElementById("overlay");
     const hamburger = document.getElementById("hamburger");
-    const closeMenuButton = document.getElementById("closeMenu");
+    const closeButton = document.getElementById("closeSidebar");
+    const mainToggle = document.getElementById("mainToggle");
+    const mainSubLinks = document.getElementById("mainSubLinks");
 
     let previousBodyOverflow = "";
 
-    function openMenu() {
+    function openSidebar() {
       previousBodyOverflow = document.body.style.overflow;
 
       sidebar.inert = false;
@@ -1608,10 +1805,10 @@
       hamburger.setAttribute("aria-expanded", "true");
 
       document.body.style.overflow = "hidden";
-      closeMenuButton.focus();
+      closeButton.focus();
     }
 
-    function closeMenu() {
+    function closeSidebar() {
       if (!sidebar.classList.contains("open")) return;
 
       hamburger.focus();
@@ -1626,19 +1823,29 @@
       document.body.style.overflow = previousBodyOverflow;
     }
 
-    hamburger.addEventListener("click", openMenu);
-    closeMenuButton.addEventListener("click", closeMenu);
-    overlay.addEventListener("click", closeMenu);
+    hamburger.addEventListener("click", openSidebar);
+    closeButton.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
 
     sidebar.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
+      if (link.id !== "mainToggle") {
+        link.addEventListener("click", closeSidebar);
+      }
+    });
+
+    mainToggle.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      const isOpen = mainSubLinks.classList.toggle("open");
+
+      mainToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
     document.addEventListener("keydown", (event) => {
       if (!sidebar.classList.contains("open")) return;
 
       if (event.key === "Escape") {
-        closeMenu();
+        closeSidebar();
         return;
       }
 
@@ -1664,29 +1871,34 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 960) closeMenu();
+      if (window.innerWidth > 960) {
+        closeSidebar();
+      }
     });
 
-    /* ---------- SUBSCRIPTION DEMO ---------- */
+    /* ---------- SUBSCRIPTION CONFIGURATION CHECK ---------- */
 
-    // Connect a subscription service or backend before accepting signups.
     const subscribeForm = document.getElementById("subscribeForm");
-    const subscribeEmail = document.getElementById("subscribeEmail");
     const subscribeMessage = document.getElementById("subscribeMessage");
 
     subscribeForm.addEventListener("submit", (event) => {
-      event.preventDefault();
+      const endpoint = subscribeForm.getAttribute("action");
 
-      subscribeEmail.value = subscribeEmail.value.trim();
+      if (
+        !endpoint ||
+        endpoint.includes("PASTE_YOUR_APPS_SCRIPT")
+      ) {
+        event.preventDefault();
 
-      if (!subscribeForm.reportValidity()) return;
-
-      subscribeMessage.textContent =
-        "Subscriptions are not available yet. " +
-        "Your email has not been saved.";
+        subscribeMessage.textContent =
+          "Subscriptions are not available yet. " +
+          "Your email has not been sent or saved.";
+      } else {
+        subscribeMessage.textContent = "";
+      }
     });
 
-    subscribeEmail.addEventListener("input", () => {
+    subscribeForm.addEventListener("input", () => {
       subscribeMessage.textContent = "";
     });
   </script>
