@@ -7,8 +7,8 @@
   <title>Connect — Trensio</title>
 
   <link rel="icon" type="image/jpeg" href="fav.jpg" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+
   <link
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
@@ -22,6 +22,7 @@
   <style>
     :root {
       --black: #0b0b0b;
+      --dark: #2f3437;
       --gold: #e0a831;
       --white: #fff;
       --grey: #f4f4f4;
@@ -39,13 +40,13 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 96px;
+      scroll-padding-top: 90px;
     }
 
     body {
+      font-family: "Poppins", sans-serif;
       background: var(--white);
       color: var(--black);
-      font-family: "Poppins", sans-serif;
     }
 
     button,
@@ -55,30 +56,22 @@
       font: inherit;
     }
 
-    a {
-      color: inherit;
-    }
-
     img {
       display: block;
       max-width: 100%;
     }
 
-    button,
-    a,
-    input,
-    select,
-    textarea {
-      -webkit-tap-highlight-color: transparent;
+    a {
+      color: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     :focus-visible {
       outline: 3px solid var(--gold);
       outline-offset: 4px;
-    }
-
-    [hidden] {
-      display: none !important;
     }
 
     .container {
@@ -99,20 +92,22 @@
       border: 0;
     }
 
-    /* ---------- HEADER ---------- */
+    /* ---------- HEADER (same as homepage) ---------- */
 
-    .site-header {
+    header {
       position: fixed;
-      inset: 0 0 auto;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 72px;
-      padding: 0 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
       background: var(--white);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 5%;
       z-index: 1000;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
     }
 
     .logo {
@@ -124,33 +119,96 @@
       width: auto;
     }
 
-    .desktop-nav {
+    nav.desktop {
       display: flex;
       align-items: center;
       gap: 26px;
     }
 
-    .desktop-nav a {
-      position: relative;
-      padding: 6px 0;
+    nav.desktop a {
+      color: var(--black);
+      text-decoration: none;
       font-size: 0.95rem;
       font-weight: 500;
-      text-decoration: none;
+      position: relative;
+      padding: 6px 0;
     }
 
-    .desktop-nav a::after {
+    nav.desktop a::after {
       content: "";
       position: absolute;
-      bottom: 0;
       left: 0;
-      width: 0;
+      bottom: 0;
       height: 2px;
-      background: var(--gold);
+      width: 0;
+      background: var(--black);
       transition: width 0.3s;
     }
 
-    .desktop-nav a:hover::after {
+    nav.desktop a:hover::after,
+    nav.desktop a[aria-current="page"]::after {
       width: 100%;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown-toggle i {
+      font-size: 0.7rem;
+      transition: transform 0.3s;
+    }
+
+    .dropdown:hover .dropdown-toggle i,
+    .dropdown:focus-within .dropdown-toggle i {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      background: var(--white);
+      min-width: 280px;
+      padding: 12px 0;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    nav.desktop .dropdown-menu a {
+      display: block;
+      padding: 16px 32px;
+      font-size: 0.95rem;
+      text-align: center;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    nav.desktop .dropdown-menu a::after {
+      display: none;
+    }
+
+    nav.desktop .dropdown-menu a:last-child {
+      border: none;
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--grey);
     }
 
     .header-right {
@@ -160,76 +218,75 @@
     }
 
     .account-icon {
+      color: var(--black);
       font-size: 1.25rem;
       text-decoration: none;
+      transition: color 0.3s, transform 0.3s;
     }
 
     .account-icon:hover {
-      color: #946600;
+      color: var(--gold);
+      transform: scale(1.1);
     }
 
-    .connect-link {
+    .btn-connect {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 30px;
       background: var(--black);
       color: var(--white);
-      font-size: 0.9rem;
+      border: none;
+      padding: 13px 30px;
       font-weight: 600;
+      font-size: 0.9rem;
       text-decoration: none;
       letter-spacing: 0.5px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .btn-connect:hover,
+    .btn-connect[aria-current="page"] {
+      background: var(--gold);
+      color: var(--black);
     }
 
     .hamburger {
       display: none;
       flex-direction: column;
       gap: 5px;
-      padding: 6px;
-      border: 0;
       background: none;
+      border: none;
       cursor: pointer;
+      padding: 6px;
     }
 
     .hamburger span {
       width: 24px;
-      height: 2px;
+      height: 1.6px;
       background: var(--black);
+      display: block;
     }
 
-    /* ---------- MOBILE MENU ---------- */
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      visibility: hidden;
-      transition: 0.3s;
-      z-index: 1050;
-    }
-
-    .overlay.show {
-      opacity: 1;
-      visibility: visible;
-    }
+    /* ---------- MOBILE SIDEBAR (same as homepage) ---------- */
 
     .mobile-sidebar {
       position: fixed;
       top: 0;
       right: 0;
-      width: 90%;
-      max-width: 360px;
       height: 100vh;
       height: 100dvh;
-      padding: 28px 26px;
+      width: 90%;
+      max-width: 360px;
       background: var(--white);
-      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.15);
-      overflow-y: auto;
+      z-index: 1100;
       transform: translateX(100%);
       visibility: hidden;
-      transition: transform 0.35s, visibility 0.35s;
-      z-index: 1100;
+      transition: transform 0.4s, visibility 0.4s;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.15);
     }
 
     .mobile-sidebar.open {
@@ -237,33 +294,78 @@
       visibility: visible;
     }
 
-    .close-menu {
-      display: block;
-      margin: 0 0 26px auto;
-      padding: 6px;
-      border: 0;
+    .close-btn {
+      align-self: flex-end;
       background: none;
+      border: none;
       font-size: 1.4rem;
       cursor: pointer;
+      margin-bottom: 24px;
     }
 
     .mobile-sidebar nav {
       display: flex;
       flex-direction: column;
+      gap: 4px;
     }
 
     .mobile-sidebar nav a {
-      padding: 15px 8px;
-      border-bottom: 1px solid #eee;
+      color: var(--black);
       text-decoration: none;
+      font-size: 1.05rem;
       font-weight: 500;
+      padding: 14px 10px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .mobile-sidebar nav a[aria-current="page"] {
-      color: #946600;
+    .mobile-sidebar nav a i {
+      font-size: 0.75rem;
+      color: #999;
     }
 
-    /* ---------- INTRO ---------- */
+    .mobile-sidebar .sub-links {
+      display: none;
+      flex-direction: column;
+      padding-left: 16px;
+    }
+
+    .mobile-sidebar .sub-links a {
+      font-size: 0.9rem;
+      color: #555;
+      border: none;
+      padding: 9px 10px;
+    }
+
+    .mobile-sidebar .sub-links.open {
+      display: flex;
+    }
+
+    .mobile-sidebar .btn-connect {
+      width: 100%;
+      margin-top: 26px;
+      padding: 16px;
+      font-size: 1rem;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1050;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ---------- PAGE INTRO ---------- */
 
     .page-intro {
       position: relative;
@@ -283,12 +385,13 @@
       transform: translateX(-50%);
     }
 
-    .eyebrow {
+    .eyebrow,
+    .section-label {
       margin-bottom: 12px;
       color: #946600;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
     }
 
@@ -316,15 +419,6 @@
     .section-heading {
       max-width: 700px;
       margin-bottom: 30px;
-    }
-
-    .section-label {
-      margin-bottom: 10px;
-      color: #946600;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
     }
 
     .section-heading h2 {
@@ -688,27 +782,21 @@
       margin-top: 0;
     }
 
-    /* ---------- FOOTER ---------- */
+    /* ---------- FOOTER (same as homepage) ---------- */
 
     footer {
-      padding: 54px 7% 24px;
       background: var(--black);
       color: var(--white);
-    }
-
-    .footer-inner {
-      max-width: 1200px;
-      margin-inline: auto;
+      padding: 64px 7% 26px;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns:
         minmax(0, 1.4fr)
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-      gap: 36px;
-      margin-bottom: 34px;
+        repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      margin-bottom: 36px;
     }
 
     .footer-grid > div {
@@ -731,43 +819,46 @@
       width: 100%;
       color: #aaa;
       font-size: 0.875rem;
-      font-weight: 300;
       line-height: 1.75;
+      font-weight: 300;
       overflow-wrap: anywhere;
     }
 
     .footer-grid h4 {
-      margin-bottom: 15px;
       font-size: 0.95rem;
+      margin-bottom: 14px;
       letter-spacing: 1px;
     }
 
-    .footer-links {
+    .footer-grid ul {
       list-style: none;
     }
 
-    .footer-links li + li {
-      margin-top: 10px;
+    .footer-grid ul li {
+      margin-bottom: 10px;
     }
 
-    .footer-links a {
+    .footer-grid ul li:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer-grid ul a {
       color: #aaa;
-      font-size: 0.85rem;
       text-decoration: none;
+      font-size: 0.9rem;
       transition: color 0.3s;
     }
 
-    .footer-links a:hover {
+    .footer-grid ul a:hover {
       color: var(--gold);
     }
 
-    /* ---------- FOOTER SUBSCRIPTION ---------- */
+    /* ---------- SUBSCRIBE ---------- */
 
     .footer-newsletter {
       width: 100%;
       min-width: 0;
       margin-top: 18px;
-      padding: 0;
     }
 
     .subscribe-form {
@@ -778,8 +869,6 @@
       max-width: 100%;
       min-width: 0;
       height: 44px;
-      margin: 0;
-      padding: 0;
       border: 1px solid #333;
       background: var(--black);
     }
@@ -789,15 +878,12 @@
       width: 0;
       min-width: 0;
       height: 100%;
-      margin: 0;
       padding: 0 12px;
       border: 0;
       border-radius: 0;
       background: transparent;
       color: var(--white);
-      font-family: inherit;
       font-size: 16px;
-      line-height: normal;
     }
 
     .subscribe-form input::placeholder {
@@ -811,8 +897,6 @@
       flex: 0 0 46px;
       width: 46px;
       min-width: 0;
-      height: 100%;
-      margin: 0;
       padding: 0;
       border: 0;
       border-radius: 0;
@@ -822,29 +906,50 @@
       transition: background 0.3s, color 0.3s;
     }
 
-    .subscribe-form button svg {
-      display: block;
-      width: 20px;
-      height: 20px;
-    }
-
     .subscribe-form button:hover {
       background: var(--white);
       color: var(--black);
     }
 
-    .subscribe-form input:focus-visible,
-    .subscribe-form button:focus-visible {
-      outline: 2px solid var(--gold);
+    .subscribe-form button svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .subscribe-form :focus-visible {
       outline-offset: -3px;
     }
 
-    .subscribe-message {
-      margin-top: 10px;
+    .subscribe-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 12px;
       color: #aaa;
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       line-height: 1.7;
-      overflow-wrap: anywhere;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .subscribe-consent input {
+      flex: 0 0 16px;
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      accent-color: var(--gold);
+    }
+
+    .subscribe-consent span {
+      min-width: 0;
+    }
+
+    .subscribe-help,
+    .subscribe-message {
+      margin-top: 8px;
+      color: #888;
+      font-size: 0.7rem;
+      line-height: 1.7;
     }
 
     .subscribe-message:empty {
@@ -857,42 +962,45 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      margin-top: 6px;
     }
 
     .social-icons a {
-      display: grid;
-      place-items: center;
       flex: 0 0 38px;
       width: 38px;
       height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border: 1px solid #333;
       color: #aaa;
+      font-size: 1rem;
       text-decoration: none;
       transition: 0.3s;
     }
 
     .social-icons a:hover {
-      border-color: var(--gold);
       background: var(--gold);
       color: var(--black);
-      transform: translateY(-3px);
+      border-color: var(--gold);
+      transform: translateY(-4px);
     }
 
     .footer-bottom {
+      border-top: 1px solid #222;
+      padding-top: 22px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 22px;
-      border-top: 1px solid #222;
+      gap: 12px;
       color: #777;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
 
     /* ---------- RESPONSIVE ---------- */
 
     @media (max-width: 960px) {
-      .desktop-nav {
+      nav.desktop {
         display: none;
       }
 
@@ -919,27 +1027,28 @@
         text-align: center;
       }
 
-      .footer-brand {
-        margin-inline: auto;
-      }
-
+      .footer-brand,
       .footer-logo {
         margin-inline: auto;
-      }
-
-      .social-icons {
-        justify-content: center;
       }
 
       .footer-bottom {
         justify-content: center;
         text-align: center;
       }
+
+      .social-icons {
+        justify-content: center;
+      }
+
+      footer {
+        padding: 48px 7% 24px;
+      }
     }
 
     @media (max-width: 600px) {
-      .site-header {
-        gap: 12px;
+      header {
+        padding: 0 5%;
       }
 
       .logo img {
@@ -950,7 +1059,7 @@
         gap: 12px;
       }
 
-      .connect-link {
+      .btn-connect {
         padding: 11px 18px;
         font-size: 0.8rem;
       }
@@ -994,20 +1103,12 @@
         width: 100%;
       }
 
-      .map-section {
-        padding-top: 0;
-      }
-
       .map-card iframe {
         height: 300px;
       }
 
       .map-caption {
         padding: 21px;
-      }
-
-      footer {
-        padding-top: 44px;
       }
     }
 
@@ -1020,7 +1121,7 @@
         gap: 9px;
       }
 
-      .connect-link {
+      .btn-connect {
         padding: 10px 12px;
         font-size: 0.75rem;
       }
@@ -1035,10 +1136,6 @@
 
       .hamburger span {
         width: 22px;
-      }
-
-      .subscribe-form input {
-        padding-inline: 10px;
       }
 
       .subscribe-form button {
@@ -1063,14 +1160,28 @@
 
 <body>
   <!-- HEADER -->
-  <header class="site-header">
+  <header>
     <a href="index.html" class="logo" aria-label="Trensio home">
       <img src="trensio.png" alt="Trensio" />
     </a>
 
-    <nav class="desktop-nav" aria-label="Main navigation">
+    <nav class="desktop" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="index.html#updates">Updates</a>
+      <a href="updates.html">Updates</a>
+
+      <div class="dropdown">
+        <a href="#rise" class="dropdown-toggle">
+          Main
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </a>
+
+        <div class="dropdown-menu">
+          <a href="connect.html">Rise Together</a>
+          <a href="#other">Other Areas</a>
+          <a href="admin-login.html">Administrator</a>
+        </div>
+      </div>
+
       <a href="portfolio.html">Portfolio</a>
       <a href="index.html#about">About</a>
     </nav>
@@ -1086,16 +1197,16 @@
 
       <a
         href="connect.html"
-        class="connect-link"
+        class="btn-connect"
         aria-current="page"
       >
-        Connect
+        <span>Connect</span>
       </a>
 
       <button
-        type="button"
         class="hamburger"
         id="hamburger"
+        type="button"
         aria-label="Open navigation"
         aria-controls="mobileSidebar"
         aria-expanded="false"
@@ -1107,7 +1218,7 @@
     </div>
   </header>
 
-  <!-- MOBILE NAVIGATION -->
+  <!-- MOBILE SIDEBAR -->
   <div class="overlay" id="overlay"></div>
 
   <aside
@@ -1118,9 +1229,9 @@
     inert
   >
     <button
+      class="close-btn"
+      id="closeSidebar"
       type="button"
-      class="close-menu"
-      id="closeMenu"
       aria-label="Close navigation"
     >
       <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -1128,12 +1239,31 @@
 
     <nav aria-label="Mobile main navigation">
       <a href="index.html">Home</a>
-      <a href="index.html#updates">Updates</a>
+      <a href="updates.html">Updates</a>
+
+      <a
+        href="#mainSubLinks"
+        id="mainToggle"
+        aria-controls="mainSubLinks"
+        aria-expanded="false"
+      >
+        Main
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </a>
+
+      <div class="sub-links" id="mainSubLinks">
+        <a href="connect.html">Rise Together</a>
+        <a href="#other">Other Areas</a>
+        <a href="admin-login.html">Administrator</a>
+      </div>
+
       <a href="portfolio.html">Portfolio</a>
       <a href="index.html#about">About</a>
-      <a href="connect.html" aria-current="page">Connect</a>
-      <a href="admin-login.html">Administrator</a>
     </nav>
+
+    <a href="connect.html" class="btn-connect">
+      <span>Connect</span>
+    </a>
   </aside>
 
   <main>
@@ -1158,9 +1288,7 @@
         <div class="section-heading">
           <div class="section-label">Get in Touch</div>
 
-          <h2 id="contactTitle">
-            Let’s start with a conversation.
-          </h2>
+          <h2 id="contactTitle">Let’s start with a conversation.</h2>
 
           <p>
             Reach out about graphic design, websites, training,
@@ -1172,10 +1300,7 @@
           <!-- EMAIL -->
           <article class="contact-card">
             <div class="contact-icon">
-              <i
-                class="fa-regular fa-envelope"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
             </div>
 
             <h3>Email Us</h3>
@@ -1185,11 +1310,7 @@
               of interest by email.
             </p>
 
-            <a
-              class="contact-detail"
-              id="emailLink"
-              hidden
-            ></a>
+            <a class="contact-detail" id="emailLink" hidden></a>
 
             <span class="small-note" id="emailSetupNote">
               Our email address will be added here soon.
@@ -1198,10 +1319,7 @@
 
             <a href="#enquiry" class="inline-link">
               Prepare an enquiry
-              <i
-                class="fa-solid fa-arrow-right"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
           </article>
 
@@ -1224,17 +1342,14 @@
 
             <!-- Confirm this number before adding a clickable link. -->
             <span class="contact-detail secondary-number">
-              +265 880 301 866
+              08803018
             </span>
           </article>
 
           <!-- LOCATION -->
           <article class="contact-card">
             <div class="contact-icon">
-              <i
-                class="fa-solid fa-location-dot"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
             </div>
 
             <h3>Our Area</h3>
@@ -1248,10 +1363,7 @@
 
             <a href="#location" class="inline-link">
               View the map
-              <i
-                class="fa-solid fa-arrow-right"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
           </article>
         </div>
@@ -1314,10 +1426,7 @@
               data-interest="Join the Team"
             >
               Express Interest
-              <i
-                class="fa-solid fa-arrow-right"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
           </article>
 
@@ -1359,10 +1468,7 @@
               data-interest="Volunteer"
             >
               Volunteer With Us
-              <i
-                class="fa-solid fa-arrow-right"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
           </article>
         </div>
@@ -1386,9 +1492,7 @@
           <div class="section-heading">
             <div class="section-label">Your Next Step</div>
 
-            <h2 id="enquiryTitle">
-              Tell us how you’d like to connect.
-            </h2>
+            <h2 id="enquiryTitle">Tell us how you’d like to connect.</h2>
 
             <p>
               Share a little about yourself and what you have in mind.
@@ -1456,34 +1560,13 @@
 
               <select id="interest" name="interest" required>
                 <option value="">Choose an option</option>
-
-                <option value="General Enquiry">
-                  Make a general enquiry
-                </option>
-
-                <option value="Graphic Design">
-                  Discuss graphic design
-                </option>
-
-                <option value="Website Project">
-                  Discuss a website project
-                </option>
-
-                <option value="Training">
-                  Ask about training
-                </option>
-
-                <option value="Join the Team">
-                  Join the team
-                </option>
-
-                <option value="Volunteer">
-                  Become a volunteer
-                </option>
-
-                <option value="Partnership">
-                  Discuss a partnership
-                </option>
+                <option value="General Enquiry">Make a general enquiry</option>
+                <option value="Graphic Design">Discuss graphic design</option>
+                <option value="Website Project">Discuss a website project</option>
+                <option value="Training">Ask about training</option>
+                <option value="Join the Team">Join the team</option>
+                <option value="Volunteer">Become a volunteer</option>
+                <option value="Partnership">Discuss a partnership</option>
               </select>
             </div>
 
@@ -1509,10 +1592,7 @@
           <div class="form-actions">
             <button type="submit" class="button">
               Open Email Draft
-              <i
-                class="fa-regular fa-envelope"
-                aria-hidden="true"
-              ></i>
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
             </button>
 
             <a href="tel:+265995985007" class="inline-link">
@@ -1561,10 +1641,7 @@
           <div class="map-caption">
             <div>
               <h3>
-                <i
-                  class="fa-solid fa-location-dot"
-                  aria-hidden="true"
-                ></i>
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                 Chipoka, Salima, Malawi
               </h3>
 
@@ -1592,125 +1669,162 @@
     </section>
   </main>
 
-  <!-- FOOTER WITH SUBSCRIPTION INPUT -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img
-            src="trensio1.png"
-            alt="Trensio"
-            class="footer-logo"
-            loading="lazy"
-          />
+  <!-- FOOTER -->
+  <footer id="rise">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img
+          src="trensio1.png"
+          alt="Trensio"
+          class="footer-logo"
+          loading="lazy"
+        />
 
-          <p class="footer-description">
-            Trensio — We rise by raising others. Empowering people
-            through skills, technology, creativity and opportunity.
+        <p class="footer-description">
+          Trensio — We rise by raising others. Empowering people
+          through skills, technology, creativity and opportunity.
+        </p>
+
+        <div class="footer-newsletter">
+          <form
+            class="subscribe-form"
+            id="subscribeForm"
+            action="https://script.google.com/macros/s/AKfycbzp1jbC_XWtMtmjwIUDBqJBIxG0ZJARWyYSYBtBzWrr1-VCVfBb0iRfS7-AXo-KxilrsA/exec"
+            method="post"
+            target="_blank"
+            aria-describedby="subscriptionNotice subscribeMessage"
+          >
+            <label class="sr-only" for="subscribeEmail">
+              Email address for twice-weekly updates
+            </label>
+
+            <input
+              type="email"
+              id="subscribeEmail"
+              name="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+
+            <button
+              type="submit"
+              aria-label="Subscribe to Trensio reminders"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+            </button>
+          </form>
+
+          <label class="subscribe-consent">
+            <input
+              type="checkbox"
+              name="consent"
+              value="yes"
+              form="subscribeForm"
+              required
+            />
+
+            <span>
+              I agree to receive Trensio reminders twice a week.
+              I can unsubscribe at any time.
+            </span>
+          </label>
+
+          <p class="subscribe-help" id="subscriptionNotice">
+            A confirmation email will be sent. Subscription
+            confirmation opens in a new tab.
           </p>
 
-          <div class="footer-newsletter">
-            <form class="subscribe-form" id="subscribeForm">
-              <label class="sr-only" for="subscribeEmail">
-                Email address for updates
-              </label>
-
-              <input
-                type="email"
-                id="subscribeEmail"
-                name="email"
-                placeholder="Enter your email"
-                autocomplete="email"
-                aria-describedby="subscribeMessage"
-                required
-              />
-
-              <button type="submit" aria-label="Subscribe to updates">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m22 2-7 20-4-9-9-4Z" />
-                  <path d="M22 2 11 13" />
-                </svg>
-              </button>
-            </form>
-
-            <p
-              class="subscribe-message"
-              id="subscribeMessage"
-              role="status"
-              aria-live="polite"
-            ></p>
-          </div>
-        </div>
-
-        <div>
-          <h4>Quick Links</h4>
-
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#about">About</a></li>
-            <li><a href="portfolio.html">Portfolio</a></li>
-            <li><a href="index.html#updates">Updates</a></li>
-            <li><a href="connect.html">Connect</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4>Follow Us</h4>
-
-          <div class="social-icons">
-            <a
-              href="https://www.facebook.com/profile.php?id=61586705475922"
-              aria-label="Facebook"
-            >
-              <i
-                class="fa-brands fa-facebook-f"
-                aria-hidden="true"
-              ></i>
-            </a>
-
-            <a href="https://signal.org/install" aria-label="Signal">
-              <i class="fa-solid fa-comment" aria-hidden="true"></i>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/emmanuel-kamtima-0aa91b33a"
-              aria-label="LinkedIn"
-            >
-              <i
-                class="fa-brands fa-linkedin-in"
-                aria-hidden="true"
-              ></i>
-            </a>
-
-            <a
-              href="https://www.tiktok.com/@emmanuelkamtima"
-              aria-label="TikTok"
-            >
-              <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
-            </a>
-          </div>
+          <p
+            class="subscribe-message"
+            id="subscribeMessage"
+            role="status"
+            aria-live="polite"
+          ></p>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 Trensio. All rights reserved.</span>
-        <span>We Rise by Raising Others</span>
+      <div>
+        <h4>Quick Links</h4>
+
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="updates.html">Updates</a></li>
+          <li><a href="connect.html">Connect</a></li>
+        </ul>
       </div>
+
+      <div id="other">
+        <h4>Our Areas</h4>
+
+        <ul>
+          <li><a href="admin-login.html">Administrator</a></li>
+          <li><a href="connect.html">Rise Together</a></li>
+          <li><a href="portfolio.html">Other Areas</a></li>
+          <li><a href="updates.html">Courses &amp; Trainings</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Follow Us</h4>
+
+        <div class="social-icons">
+          <a
+            href="https://www.facebook.com/profile.php?id=61586705475922"
+            aria-label="Facebook"
+          >
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+          </a>
+
+          <a href="https://signal.org/install" aria-label="Signal">
+            <i class="fa-solid fa-comment" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/emmanuel-kamtima-0aa91b33a"
+            aria-label="LinkedIn"
+          >
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+
+          <a href="#" aria-label="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@emmanuelkamtima"
+            aria-label="TikTok"
+          >
+            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Trensio. All rights reserved.</span>
+      <span>We Rise by Raising Others</span>
     </div>
   </footer>
 
   <script>
     /* ---------- EMAIL CONFIGURATION ---------- */
 
-    // Replace this placeholder with your real public email.
+    // This address is shown publicly on the page. Change it if needed.
     const CONTACT_EMAIL = "emmanuelkamtima4@gmail.com";
 
     const emailConfigured =
@@ -1761,8 +1875,7 @@
         return;
       }
 
-      const subject =
-        `Trensio Enquiry — ${interestSelect.value}`;
+      const subject = `Trensio Enquiry — ${interestSelect.value}`;
 
       const body = [
         "Hello Trensio,",
@@ -1796,39 +1909,18 @@
       formStatus.textContent = "";
     });
 
-    /* ---------- FOOTER SUBSCRIPTION ---------- */
-
-    // Display-only demo until a subscription backend is connected.
-    const subscribeForm = document.getElementById("subscribeForm");
-    const subscribeEmail = document.getElementById("subscribeEmail");
-    const subscribeMessage = document.getElementById("subscribeMessage");
-
-    subscribeForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      subscribeEmail.value = subscribeEmail.value.trim();
-
-      if (!subscribeForm.reportValidity()) return;
-
-      subscribeMessage.textContent =
-        "Subscriptions are not available yet. " +
-        "Your email has not been saved.";
-    });
-
-    subscribeEmail.addEventListener("input", () => {
-      subscribeMessage.textContent = "";
-    });
-
-    /* ---------- MOBILE NAVIGATION ---------- */
+    /* ---------- MOBILE SIDEBAR (same as homepage) ---------- */
 
     const sidebar = document.getElementById("mobileSidebar");
     const overlay = document.getElementById("overlay");
     const hamburger = document.getElementById("hamburger");
-    const closeMenuButton = document.getElementById("closeMenu");
+    const closeButton = document.getElementById("closeSidebar");
+    const mainToggle = document.getElementById("mainToggle");
+    const mainSubLinks = document.getElementById("mainSubLinks");
 
     let previousBodyOverflow = "";
 
-    function openMenu() {
+    function openSidebar() {
       previousBodyOverflow = document.body.style.overflow;
 
       sidebar.inert = false;
@@ -1839,10 +1931,10 @@
       hamburger.setAttribute("aria-expanded", "true");
 
       document.body.style.overflow = "hidden";
-      closeMenuButton.focus();
+      closeButton.focus();
     }
 
-    function closeMenu() {
+    function closeSidebar() {
       if (!sidebar.classList.contains("open")) return;
 
       hamburger.focus();
@@ -1857,28 +1949,36 @@
       document.body.style.overflow = previousBodyOverflow;
     }
 
-    hamburger.addEventListener("click", openMenu);
-    closeMenuButton.addEventListener("click", closeMenu);
-    overlay.addEventListener("click", closeMenu);
+    hamburger.addEventListener("click", openSidebar);
+    closeButton.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
 
     sidebar.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
+      if (link.id !== "mainToggle") {
+        link.addEventListener("click", closeSidebar);
+      }
+    });
+
+    mainToggle.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      const isOpen = mainSubLinks.classList.toggle("open");
+
+      mainToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
     document.addEventListener("keydown", (event) => {
       if (!sidebar.classList.contains("open")) return;
 
       if (event.key === "Escape") {
-        closeMenu();
+        closeSidebar();
         return;
       }
 
       if (event.key !== "Tab") return;
 
       const focusableItems = Array.from(
-        sidebar.querySelectorAll(
-          "a[href], button:not([disabled])"
-        )
+        sidebar.querySelectorAll("a[href], button:not([disabled])")
       ).filter((element) => element.getClientRects().length > 0);
 
       const firstItem = focusableItems[0];
@@ -1898,8 +1998,34 @@
 
     window.addEventListener("resize", () => {
       if (window.innerWidth > 960) {
-        closeMenu();
+        closeSidebar();
       }
+    });
+
+    /* ---------- SUBSCRIPTION CONFIGURATION CHECK ---------- */
+
+    const subscribeForm = document.getElementById("subscribeForm");
+    const subscribeMessage = document.getElementById("subscribeMessage");
+
+    subscribeForm.addEventListener("submit", (event) => {
+      const endpoint = subscribeForm.getAttribute("action");
+
+      if (
+        !endpoint ||
+        endpoint.includes("PASTE_YOUR_APPS_SCRIPT")
+      ) {
+        event.preventDefault();
+
+        subscribeMessage.textContent =
+          "Subscriptions are not available yet. " +
+          "Your email has not been sent or saved.";
+      } else {
+        subscribeMessage.textContent = "";
+      }
+    });
+
+    subscribeForm.addEventListener("input", () => {
+      subscribeMessage.textContent = "";
     });
   </script>
 </body>
