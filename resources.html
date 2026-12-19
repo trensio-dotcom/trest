@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Resources — Trensio</title>
+
+  <link rel="icon" type="image/jpeg" href="fav.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --black: #0b0b0b;
+      --dark: #2f3437;
+      --gold: #e0a831;
+      --white: #fff;
+      --grey: #f4f4f4;
+      --border: #e7e7e7;
+      --muted: #666;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--white);
+      color: var(--black);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: 86%;
+      max-width: 1200px;
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ---------- HEADER (same as homepage) ---------- */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 5%;
+      z-index: 1000;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      height: 42px;
+      width: auto;
+    }
+
+    nav.desktop {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    nav.desktop a {
+      color: var(--black);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      padding: 6px 0;
+    }
+
+    nav.desktop a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: var(--black);
+      transition: width 0.3s;
+    }
+
+    nav.desktop a:hover::after,
+    nav.desktop a[aria-current="page"]::after {
+      width: 100%;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown-toggle i {
+      font-size: 0.7rem;
+      transition: transform 0.3s;
+    }
+
+    .dropdown:hover .dropdown-toggle i,
+    .dropdown:focus-within .dropdown-toggle i {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      background: var(--white);
+      min-width: 280px;
+      padding: 12px 0;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    nav.desktop .dropdown-menu a {
+      display: block;
+      padding: 16px 32px;
+      font-size: 0.95rem;
+      text-align: center;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    nav.desktop .dropdown-menu a::after {
+      display: none;
+    }
+
+    nav.desktop .dropdown-menu a[aria-current="page"] {
+      color: #946600;
+    }
+
+    nav.desktop .dropdown-menu a:last-child {
+      border: none;
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--grey);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .account-icon {
+      color: var(--black);
+      font-size: 1.25rem;
+      text-decoration: none;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .account-icon:hover {
+      color: var(--gold);
+      transform: scale(1.1);
+    }
+
+    .btn-connect {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 13px 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .btn-connect:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 1.6px;
+      background: var(--black);
+      display: block;
+    }
+
+    /* ---------- MOBILE SIDEBAR (same as homepage) ---------- */
+
+    .mobile-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      height: 100dvh;
+      width: 90%;
+      max-width: 360px;
+      background: var(--white);
+      z-index: 1100;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.4s, visibility 0.4s;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .mobile-sidebar.open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .close-btn {
+      align-self: flex-end;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+
+    .mobile-sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-sidebar nav a {
+      color: var(--black);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 14px 10px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-sidebar nav a i {
+      font-size: 0.75rem;
+      color: #999;
+    }
+
+    .mobile-sidebar .sub-links {
+      display: none;
+      flex-direction: column;
+      padding-left: 16px;
+    }
+
+    .mobile-sidebar .sub-links a {
+      font-size: 0.9rem;
+      color: #555;
+      border: none;
+      padding: 9px 10px;
+    }
+
+    .mobile-sidebar .sub-links a[aria-current="page"] {
+      color: #946600;
+      font-weight: 600;
+    }
+
+    .mobile-sidebar .sub-links.open {
+      display: flex;
+    }
+
+    .mobile-sidebar .btn-connect {
+      width: 100%;
+      margin-top: 26px;
+      padding: 16px;
+      font-size: 1rem;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1050;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ---------- PAGE INTRO ---------- */
+
+    .page-intro {
+      position: relative;
+      padding: 148px 0 58px;
+      background: var(--grey);
+      text-align: center;
+    }
+
+    .page-intro::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 64px;
+      height: 3px;
+      background: var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .eyebrow {
+      margin-bottom: 12px;
+      color: #946600;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .page-intro h1 {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+    }
+
+    .intro-text {
+      max-width: 650px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* ---------- TOOLBAR ---------- */
+
+    .toolbar-section {
+      padding: 34px 0 10px;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto 22px;
+    }
+
+    .search-box i.fa-magnifying-glass {
+      position: absolute;
+      top: 50%;
+      left: 18px;
+      transform: translateY(-50%);
+      color: #888;
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 54px;
+      padding: 0 52px 0 48px;
+      border: 1px solid #d8d8d8;
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--black);
+      font-size: 16px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-box input:focus {
+      border-color: #946600;
+    }
+
+    /* Hide the browser's built-in clear (X) button */
+    .search-box input[type="search"]::-webkit-search-cancel-button,
+    .search-box input[type="search"]::-webkit-search-decoration,
+    .search-box input[type="search"]::-webkit-search-results-button,
+    .search-box input[type="search"]::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
+    .search-box input[type="search"]::-ms-clear {
+      display: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      top: 50%;
+      right: 8px;
+      width: 38px;
+      height: 38px;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: #666;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .type-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .type-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 12px 20px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--white);
+      color: #555;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .type-tab:hover {
+      border-color: var(--gold);
+      color: var(--black);
+    }
+
+    .type-tab.active {
+      border-color: var(--black);
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .type-tab.active i {
+      color: var(--gold);
+    }
+
+    .tab-count {
+      min-width: 22px;
+      padding: 1px 7px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.08);
+      font-size: 0.7rem;
+      text-align: center;
+    }
+
+    .type-tab.active .tab-count {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      align-items: end;
+      gap: 16px;
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--grey);
+    }
+
+    .filter-field {
+      min-width: 0;
+    }
+
+    .filter-field label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    .filter-field select {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 12px;
+      border: 1px solid #d8d8d8;
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--black);
+      font-size: 16px;
+    }
+
+    .filter-field select:focus {
+      border-color: #946600;
+    }
+
+    .btn-reset {
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid var(--black);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--black);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-reset:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .results-status {
+      margin-top: 18px;
+      color: #777;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    /* ---------- RESOURCE CARDS ---------- */
+
+    .resources-content {
+      padding-top: 26px;
+      padding-bottom: 80px;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .type-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+    }
+
+    .type-icon.pdf {
+      background: #fdeaea;
+      color: #b42318;
+    }
+
+    .type-icon.video {
+      background: #e8f0fe;
+      color: #1d4ed8;
+    }
+
+    .type-icon.audio {
+      background: #fbf3e1;
+      color: #946600;
+    }
+
+    .type-badge {
+      padding: 5px 11px;
+      border-radius: 20px;
+      background: var(--grey);
+      color: #555;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .resource-category {
+      margin-bottom: 9px;
+      color: #946600;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .resource-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .resource-card p {
+      flex: 1;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.8;
+    }
+
+    .resource-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: #777;
+      font-size: 0.74rem;
+    }
+
+    .resource-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 11px 18px;
+      border: 1px solid var(--black);
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .button-outline {
+      background: transparent;
+      color: var(--black);
+    }
+
+    .empty-state {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .empty-state i {
+      margin-bottom: 16px;
+      color: #bbb;
+      font-size: 2.2rem;
+    }
+
+    .empty-state h2 {
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+    }
+
+    .empty-state p {
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 36px;
+    }
+
+    /* ---------- PLAYER DIALOG ---------- */
+
+    dialog {
+      width: min(92vw, 820px);
+      max-height: 92vh;
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dialog-head h2 {
+      font-size: 1rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .dialog-close {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      background: transparent;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .dialog-body {
+      padding: 20px;
+      background: #111;
+    }
+
+    .dialog-body video {
+      display: block;
+      width: 100%;
+      max-height: 68vh;
+      background: #000;
+    }
+
+    .dialog-body audio {
+      display: block;
+      width: 100%;
+    }
+
+    .dialog-audio {
+      background: var(--grey);
+    }
+
+    .dialog-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    /* ---------- FOOTER (same as homepage) ---------- */
+
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 64px 7% 26px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1.4fr)
+        repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .footer-grid > div {
+      min-width: 0;
+    }
+
+    .footer-brand {
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .footer-logo {
+      width: auto;
+      height: 46px;
+      margin-bottom: 16px;
+      object-fit: contain;
+    }
+
+    .footer-description {
+      width: 100%;
+      color: #aaa;
+      font-size: 0.875rem;
+      line-height: 1.75;
+      font-weight: 300;
+      overflow-wrap: anywhere;
+    }
+
+    .footer-grid h4 {
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .footer-grid ul {
+      list-style: none;
+    }
+
+    .footer-grid ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-grid ul li:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer-grid ul a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .footer-grid ul a:hover {
+      color: var(--gold);
+    }
+
+    .footer-newsletter {
+      width: 100%;
+      min-width: 0;
+      margin-top: 18px;
+    }
+
+    .subscribe-form {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 44px;
+      border: 1px solid #333;
+      background: var(--black);
+    }
+
+    .subscribe-form input {
+      flex: 1 1 0%;
+      width: 0;
+      min-width: 0;
+      height: 100%;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--white);
+      font-size: 16px;
+    }
+
+    .subscribe-form input::placeholder {
+      color: #888;
+      opacity: 1;
+    }
+
+    .subscribe-form button {
+      display: grid;
+      place-items: center;
+      flex: 0 0 46px;
+      width: 46px;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: var(--gold);
+      color: var(--white);
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .subscribe-form button:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .subscribe-form button svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .subscribe-form :focus-visible {
+      outline-offset: -3px;
+    }
+
+    .subscribe-consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 12px;
+      color: #aaa;
+      font-size: 0.73rem;
+      line-height: 1.7;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .subscribe-consent input {
+      flex: 0 0 16px;
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      accent-color: var(--gold);
+    }
+
+    .subscribe-consent span {
+      min-width: 0;
+    }
+
+    .subscribe-help,
+    .subscribe-message {
+      margin-top: 8px;
+      color: #888;
+      font-size: 0.7rem;
+      line-height: 1.7;
+    }
+
+    .subscribe-message:empty {
+      display: none;
+    }
+
+    .social-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .social-icons a {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #333;
+      color: #aaa;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #222;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: #777;
+      font-size: 0.82rem;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+
+    @media (max-width: 960px) {
+      nav.desktop {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .filter-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .btn-reset {
+        grid-column: 1 / -1;
+      }
+
+      .resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+        text-align: center;
+      }
+
+      .footer-brand,
+      .footer-logo {
+        margin-inline: auto;
+      }
+
+      .footer-bottom {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .social-icons {
+        justify-content: center;
+      }
+
+      footer {
+        padding: 48px 7% 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 0 5%;
+      }
+
+      .logo img {
+        height: 34px;
+      }
+
+      .header-right {
+        gap: 12px;
+      }
+
+      .btn-connect {
+        padding: 11px 18px;
+        font-size: 0.8rem;
+      }
+
+      .page-intro {
+        padding: 124px 0 42px;
+      }
+
+      .intro-text {
+        font-size: 0.85rem;
+      }
+
+      .toolbar-section {
+        padding-top: 26px;
+      }
+
+      .type-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .type-tab {
+        padding: 11px 8px;
+        font-size: 0.75rem;
+        gap: 6px;
+      }
+
+      .filter-row {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px;
+      }
+
+      .resource-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .resource-card {
+        padding: 22px;
+      }
+
+      .resources-content {
+        padding-bottom: 50px;
+      }
+
+      .dialog-body {
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .logo img {
+        height: 30px;
+      }
+
+      .header-right {
+        gap: 9px;
+      }
+
+      .btn-connect {
+        padding: 10px 12px;
+        font-size: 0.75rem;
+      }
+
+      .account-icon {
+        font-size: 1.15rem;
+      }
+
+      .hamburger {
+        padding: 4px;
+      }
+
+      .hamburger span {
+        width: 22px;
+      }
+
+      .subscribe-form button {
+        flex-basis: 42px;
+        width: 42px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <a href="index.html" class="logo" aria-label="Trensio home">
+      <img src="trensio.png" alt="Trensio" />
+    </a>
+
+    <nav class="desktop" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="updates.html">Updates</a>
+
+      <div class="dropdown">
+        <a href="#rise" class="dropdown-toggle">
+          Main
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </a>
+
+        <div class="dropdown-menu">
+          <a href="connect.html">Rise Together</a>
+          <a href="resources.html" aria-current="page">Resources</a>
+          <a href="admin-login.html">Administrator</a>
+        </div>
+      </div>
+
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html#about">About</a>
+    </nav>
+
+    <div class="header-right">
+      <a
+        href="sign-form.html"
+        class="account-icon"
+        aria-label="Your account"
+      >
+        <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+      </a>
+
+      <a href="connect.html" class="btn-connect">
+        <span>Connect</span>
+      </a>
+
+      <button
+        class="hamburger"
+        id="hamburger"
+        type="button"
+        aria-label="Open navigation"
+        aria-controls="mobileSidebar"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE SIDEBAR -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside
+    class="mobile-sidebar"
+    id="mobileSidebar"
+    aria-label="Mobile navigation"
+    aria-hidden="true"
+    inert
+  >
+    <button
+      class="close-btn"
+      id="closeSidebar"
+      type="button"
+      aria-label="Close navigation"
+    >
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+
+    <nav aria-label="Mobile main navigation">
+      <a href="index.html">Home</a>
+      <a href="updates.html">Updates</a>
+
+      <a
+        href="#mainSubLinks"
+        id="mainToggle"
+        aria-controls="mainSubLinks"
+        aria-expanded="false"
+      >
+        Main
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </a>
+
+      <div class="sub-links" id="mainSubLinks">
+        <a href="connect.html">Rise Together</a>
+        <a href="resources.html" aria-current="page">Resources</a>
+        <a href="admin-login.html">Administrator</a>
+      </div>
+
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html#about">About</a>
+    </nav>
+
+    <a href="connect.html" class="btn-connect">
+      <span>Connect</span>
+    </a>
+  </aside>
+
+  <main>
+    <!-- PAGE INTRO -->
+    <section class="page-intro" aria-labelledby="pageTitle">
+      <div class="container">
+        <p class="eyebrow">Learn · Download · Grow</p>
+
+        <h1 id="pageTitle">Resources</h1>
+
+        <p class="intro-text">
+          Browse study materials, tutorial videos and audio lessons.
+          Search, filter and sort to find what you need quickly.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="toolbar-section" aria-label="Search and filter resources">
+      <div class="container">
+        <div class="search-box" role="search">
+          <label class="sr-only" for="searchInput">
+            Search resources
+          </label>
+
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by title, topic or keyword..."
+            autocomplete="off"
+          />
+
+          <button
+            type="button"
+            class="search-clear"
+            id="searchClear"
+            aria-label="Clear search"
+            hidden
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div
+          class="type-tabs"
+          role="group"
+          aria-label="Choose a resource type"
+        >
+          <button
+            type="button"
+            class="type-tab active"
+            data-type="all"
+            aria-pressed="true"
+          >
+            <i class="fa-solid fa-border-all" aria-hidden="true"></i>
+            All
+            <span class="tab-count" data-count="all">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="type-tab"
+            data-type="pdf"
+            aria-pressed="false"
+          >
+            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+            PDFs
+            <span class="tab-count" data-count="pdf">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="type-tab"
+            data-type="video"
+            aria-pressed="false"
+          >
+            <i class="fa-regular fa-circle-play" aria-hidden="true"></i>
+            Videos
+            <span class="tab-count" data-count="video">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="type-tab"
+            data-type="audio"
+            aria-pressed="false"
+          >
+            <i class="fa-solid fa-headphones" aria-hidden="true"></i>
+            Audio
+            <span class="tab-count" data-count="audio">0</span>
+          </button>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-field">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter"></select>
+          </div>
+
+          <div class="filter-field">
+            <label for="dateFilter">Date added</label>
+
+            <select id="dateFilter">
+              <option value="all">Any time</option>
+              <option value="7">Last 7 days</option>
+              <option value="30">Last 30 days</option>
+              <option value="90">Last 3 months</option>
+              <option value="365">Last 12 months</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="sortFilter">Sort by</label>
+
+            <select id="sortFilter">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="az">Title A to Z</option>
+              <option value="za">Title Z to A</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-reset" id="resetFilters">
+            Clear filters
+          </button>
+        </div>
+
+        <p
+          class="results-status"
+          id="resultsStatus"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <div class="resources-content container">
+      <div class="resource-grid" id="resourceGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+        <h2>No resources found</h2>
+        <p>Try a different search word or clear your filters.</p>
+
+        <button type="button" class="button" id="emptyReset">
+          Clear filters
+        </button>
+      </div>
+
+      <div class="load-more-wrap">
+        <button
+          type="button"
+          class="button button-outline"
+          id="loadMore"
+          hidden
+        >
+          Show more
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <noscript>
+        <p style="padding-top: 30px; line-height: 1.8">
+          Please enable JavaScript to browse the resources.
+        </p>
+      </noscript>
+    </div>
+  </main>
+
+  <!-- PLAYER DIALOG -->
+  <dialog id="playerDialog" aria-labelledby="playerTitle">
+    <div class="dialog-head">
+      <h2 id="playerTitle"></h2>
+
+      <button
+        type="button"
+        class="dialog-close"
+        id="playerClose"
+        aria-label="Close player"
+      >
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="dialog-body" id="playerBody"></div>
+
+    <div class="dialog-foot" id="playerDescription"></div>
+  </dialog>
+
+  <!-- FOOTER -->
+  <footer id="rise">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img
+          src="trensio1.png"
+          alt="Trensio"
+          class="footer-logo"
+          loading="lazy"
+        />
+
+        <p class="footer-description">
+          Trensio — We rise by raising others. Empowering people
+          through skills, technology, creativity and opportunity.
+        </p>
+
+        <div class="footer-newsletter">
+          <form
+            class="subscribe-form"
+            id="subscribeForm"
+            action="https://script.google.com/macros/s/AKfycbzp1jbC_XWtMtmjwIUDBqJBIxG0ZJARWyYSYBtBzWrr1-VCVfBb0iRfS7-AXo-KxilrsA/exec"
+            method="post"
+            target="_blank"
+            aria-describedby="subscriptionNotice subscribeMessage"
+          >
+            <label class="sr-only" for="subscribeEmail">
+              Email address for twice-weekly updates
+            </label>
+
+            <input
+              type="email"
+              id="subscribeEmail"
+              name="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+
+            <button
+              type="submit"
+              aria-label="Subscribe to Trensio reminders"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+            </button>
+          </form>
+
+          <label class="subscribe-consent">
+            <input
+              type="checkbox"
+              name="consent"
+              value="yes"
+              form="subscribeForm"
+              required
+            />
+
+            <span>
+              I agree to receive Trensio reminders twice a week.
+              I can unsubscribe at any time.
+            </span>
+          </label>
+
+          <p class="subscribe-help" id="subscriptionNotice">
+            A confirmation email will be sent. Subscription
+            confirmation opens in a new tab.
+          </p>
+
+          <p
+            class="subscribe-message"
+            id="subscribeMessage"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="updates.html">Updates</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="connect.html">Connect</a></li>
+        </ul>
+      </div>
+
+      <div id="other">
+        <h4>Our Areas</h4>
+
+        <ul>
+          <li><a href="admin-login.html">Administrator</a></li>
+          <li><a href="connect.html">Rise Together</a></li>
+          <li><a href="portfolio.html">Other Areas</a></li>
+          <li><a href="updates.html">Courses &amp; Trainings</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Follow Us</h4>
+
+        <div class="social-icons">
+          <a
+            href="https://www.facebook.com/profile.php?id=61586705475922"
+            aria-label="Facebook"
+          >
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+          </a>
+
+          <a href="https://signal.org/install" aria-label="Signal">
+            <i class="fa-solid fa-comment" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/emmanuel-kamtima-0aa91b33a"
+            aria-label="LinkedIn"
+          >
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+
+          <a href="#" aria-label="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href="https://www.tiktok.com/@emmanuelkamtima"
+            aria-label="TikTok"
+          >
+            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Trensio. All rights reserved.</span>
+      <span>We Rise by Raising Others</span>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       YOUR RESOURCES — EDIT THIS LIST
+       type: "pdf", "video" or "audio"
+       file: the file name in the same folder as resources.html
+             (or a full web link)
+       date: YYYY-MM-DD (the date you add the resource)
+       category: any topic name. Filters build automatically.
+       tags: extra search words (optional)
+       ========================================================= */
+
+    const resources = [
+      /* ---------- PDFs ---------- */
+      {
+        type: "pdf",
+        title: "Topic 1: Introduction to AI",
+        description: "Fundamentals for Artificial Intelligence",
+        file: "1.pdf",
+        date: "2026-12-01",
+        category: "General",
+        tags: ["notes", "guide"]
+      },
+      {
+        type: "pdf",
+        title: "PDF Resource 2",
+        description: "Replace this with a short description of the material.",
+        file: "2.pdf",
+        date: "2026-12-02",
+        category: "Web Development",
+        tags: ["html", "css"]
+      },
+      {
+        type: "pdf",
+        title: "PDF Resource 3",
+        description: "Replace this with a short description of the material.",
+        file: "3.pdf",
+        date: "2026-12-03",
+        category: "Web Development",
+        tags: ["javascript"]
+      },
+      {
+        type: "pdf",
+        title: "PDF Resource 4",
+        description: "Replace this with a short description of the material.",
+        file: "4.pdf",
+        date: "2026-12-04",
+        category: "Graphic Design",
+        tags: ["design", "branding"]
+      },
+      {
+        type: "pdf",
+        title: "PDF Resource 5",
+        description: "Replace this with a short description of the material.",
+        file: "5.pdf",
+        date: "2026-12-05",
+        category: "Graphic Design",
+        tags: ["posters"]
+      },
+      {
+        type: "pdf",
+        title: "PDF Resource 6",
+        description: "Replace this with a short description of the material.",
+        file: "6.pdf",
+        date: "2026-12-06",
+        category: "AI & Digital Skills",
+        tags: ["ai", "tools"]
+      },
+      {
+        type: "pdf",
+        title: "PDF Resource 7",
+        description: "Replace this with a short description of the material.",
+        file: "7.pdf",
+        date: "2026-12-07",
+        category: "AI & Digital Skills",
+        tags: ["productivity"]
+      },
+      {
+        type: "pdf",
+        title: "PDF Resource 8",
+        description: "Replace this with a short description of the material.",
+        file: "8.pdf",
+        date: "2026-12-08",
+        category: "General",
+        tags: ["study"]
+      },
+      {
+        type: "pdf",
+        title: "PDF Resource 9",
+        description: "Replace this with a short description of the material.",
+        file: "9.pdf",
+        date: "2026-12-09",
+        category: "Business Skills",
+        tags: ["business"]
+      },
+      {
+        type: "pdf",
+        title: "PDF Resource 10",
+        description: "Replace this with a short description of the material.",
+        file: "10.pdf",
+        date: "2026-12-10",
+        category: "Business Skills",
+        tags: ["planning"]
+      },
+
+      /* ---------- VIDEOS ---------- */
+      {
+        type: "video",
+        title: "Video Tutorial 1",
+        description: "Replace this with a short description of the video.",
+        file: "video1.mp4",
+        date: "2026-12-11",
+        category: "Web Development",
+        tags: ["tutorial", "html"]
+      },
+      {
+        type: "video",
+        title: "Video Tutorial 2",
+        description: "Replace this with a short description of the video.",
+        file: "video2.mp4",
+        date: "2026-12-12",
+        category: "Web Development",
+        tags: ["tutorial", "css"]
+      },
+      {
+        type: "video",
+        title: "Video Tutorial 3",
+        description: "Replace this with a short description of the video.",
+        file: "video3.mp4",
+        date: "2026-12-13",
+        category: "Graphic Design",
+        tags: ["tutorial", "design"]
+      },
+      {
+        type: "video",
+        title: "Video Tutorial 4",
+        description: "Replace this with a short description of the video.",
+        file: "video4.mp4",
+        date: "2026-12-14",
+        category: "AI & Digital Skills",
+        tags: ["tutorial", "ai"]
+      },
+      {
+        type: "video",
+        title: "Video Tutorial 5",
+        description: "Replace this with a short description of the video.",
+        file: "video5.mp4",
+        date: "2026-12-15",
+        category: "General",
+        tags: ["tutorial"]
+      },
+
+      /* ---------- AUDIO ---------- */
+      {
+        type: "audio",
+        title: "Audio Lesson 1",
+        description: "Replace this with a short description of the audio.",
+        file: "audio1.mp3",
+        date: "2026-12-16",
+        category: "General",
+        tags: ["lesson", "podcast"]
+      },
+      {
+        type: "audio",
+        title: "Audio Lesson 2",
+        description: "Replace this with a short description of the audio.",
+        file: "audio2.mp3",
+        date: "2026-12-17",
+        category: "Business Skills",
+        tags: ["lesson"]
+      },
+      {
+        type: "audio",
+        title: "Audio Lesson 3",
+        description: "Replace this with a short description of the audio.",
+        file: "audio3.mp3",
+        date: "2026-12-18",
+        category: "AI & Digital Skills",
+        tags: ["lesson"]
+      },
+      {
+        type: "audio",
+        title: "Audio Lesson 4",
+        description: "Replace this with a short description of the audio.",
+        file: "audio4.mp3",
+        date: "2026-12-19",
+        category: "Graphic Design",
+        tags: ["lesson"]
+      },
+      {
+        type: "audio",
+        title: "Audio Lesson 5",
+        description: "Replace this with a short description of the audio.",
+        file: "audio5.mp3",
+        date: "2026-12-19",
+        category: "Web Development",
+        tags: ["lesson"]
+      }
+    ];
+
+    /* ---------- SETTINGS ---------- */
+
+    const PAGE_SIZE = 9;
+
+    const typeInfo = {
+      pdf: { label: "PDF", icon: "fa-regular fa-file-pdf" },
+      video: { label: "Video", icon: "fa-regular fa-circle-play" },
+      audio: { label: "Audio", icon: "fa-solid fa-headphones" }
+    };
+
+    /* ---------- HELPERS ---------- */
+
+    function parseDate(value) {
+      const [year, month, day] = value.split("-").map(Number);
+      return new Date(year, month - 1, day);
+    }
+
+    const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+
+    function formatDate(value) {
+      return dateFormatter.format(parseDate(value));
+    }
+
+    function normalize(text) {
+      return String(text).toLowerCase().trim();
+    }
+
+    /* ---------- STATE AND ELEMENTS ---------- */
+
+    const state = {
+      type: "all",
+      category: "all",
+      date: "all",
+      sort: "newest",
+      query: "",
+      visible: PAGE_SIZE
+    };
+
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const typeTabs = document.querySelectorAll(".type-tab");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const dateFilter = document.getElementById("dateFilter");
+    const sortFilter = document.getElementById("sortFilter");
+    const resetButton = document.getElementById("resetFilters");
+    const emptyReset = document.getElementById("emptyReset");
+    const grid = document.getElementById("resourceGrid");
+    const emptyState = document.getElementById("emptyState");
+    const loadMore = document.getElementById("loadMore");
+    const resultsStatus = document.getElementById("resultsStatus");
+
+    /* ---------- BUILD CATEGORY LIST ---------- */
+
+    function buildCategories() {
+      const categories = [
+        ...new Set(resources.map((item) => item.category))
+      ].sort((a, b) => a.localeCompare(b));
+
+      categoryFilter.replaceChildren();
+
+      const all = document.createElement("option");
+      all.value = "all";
+      all.textContent = "All categories";
+      categoryFilter.appendChild(all);
+
+      categories.forEach((category) => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categoryFilter.appendChild(option);
+      });
+    }
+
+    /* ---------- FILTERING ---------- */
+
+    function matchesFilters(item, ignoreType) {
+      if (!ignoreType && state.type !== "all" && item.type !== state.type) {
+        return false;
+      }
+
+      if (state.category !== "all" && item.category !== state.category) {
+        return false;
+      }
+
+      if (state.date !== "all") {
+        const days = Number(state.date);
+        const cutoff = new Date();
+        cutoff.setHours(0, 0, 0, 0);
+        cutoff.setDate(cutoff.getDate() - days);
+
+        if (parseDate(item.date) < cutoff) return false;
+      }
+
+      if (state.query) {
+        const words = normalize(state.query).split(/\s+/);
+
+        const haystack = normalize(
+          [
+            item.title,
+            item.description,
+            item.category,
+            typeInfo[item.type].label,
+            (item.tags || []).join(" ")
+          ].join(" ")
+        );
+
+        if (!words.every((word) => haystack.includes(word))) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function sortItems(items) {
+      const sorted = [...items];
+
+      sorted.forEach((item) => {
+        item._time = parseDate(item.date).getTime();
+      });
+
+      switch (state.sort) {
+        case "oldest":
+          sorted.sort((a, b) => a._time - b._time);
+          break;
+        case "az":
+          sorted.sort((a, b) => a.title.localeCompare(b.title));
+          break;
+        case "za":
+          sorted.sort((a, b) => b.title.localeCompare(a.title));
+          break;
+        default:
+          sorted.sort((a, b) => b._time - a._time);
+      }
+
+      return sorted;
+    }
+
+    /* ---------- CARD CREATION ---------- */
+
+    function createButton(label, iconClass, className) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = className;
+      button.append(label + " ");
+
+      const icon = document.createElement("i");
+      icon.className = iconClass;
+      icon.setAttribute("aria-hidden", "true");
+      button.appendChild(icon);
+
+      return button;
+    }
+
+    function createLink(label, iconClass, className, href) {
+      const link = document.createElement("a");
+      link.className = className;
+      link.href = href;
+      link.append(label + " ");
+
+      const icon = document.createElement("i");
+      icon.className = iconClass;
+      icon.setAttribute("aria-hidden", "true");
+      link.appendChild(icon);
+
+      return link;
+    }
+
+    function isPlayableFile(file) {
+      return /\.(mp4|webm|ogg|mp3|wav|m4a|aac)(\?.*)?$/i.test(file);
+    }
+
+    function createCard(item) {
+      const card = document.createElement("article");
+      card.className = "resource-card";
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+
+      const iconBox = document.createElement("div");
+      iconBox.className = `type-icon ${item.type}`;
+
+      const icon = document.createElement("i");
+      icon.className = typeInfo[item.type].icon;
+      icon.setAttribute("aria-hidden", "true");
+      iconBox.appendChild(icon);
+
+      const badge = document.createElement("span");
+      badge.className = "type-badge";
+      badge.textContent = typeInfo[item.type].label;
+
+      top.append(iconBox, badge);
+
+      const category = document.createElement("div");
+      category.className = "resource-category";
+      category.textContent = item.category;
+
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+
+      const description = document.createElement("p");
+      description.textContent = item.description;
+
+      const meta = document.createElement("div");
+      meta.className = "resource-meta";
+
+      const dateMeta = document.createElement("span");
+      dateMeta.innerHTML =
+        '<i class="fa-regular fa-calendar" aria-hidden="true"></i>';
+      dateMeta.append(formatDate(item.date));
+
+      meta.appendChild(dateMeta);
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      if (item.type === "pdf") {
+        const view = createLink(
+          "View",
+          "fa-solid fa-arrow-up-right-from-square",
+          "button",
+          item.file
+        );
+        view.target = "_blank";
+        view.rel = "noopener noreferrer";
+
+        const download = createLink(
+          "Download",
+          "fa-solid fa-download",
+          "button button-outline",
+          item.file
+        );
+        download.setAttribute("download", "");
+
+        actions.append(view, download);
+      } else if (isPlayableFile(item.file)) {
+        const play = createButton(
+          item.type === "video" ? "Watch" : "Listen",
+          "fa-solid fa-play",
+          "button"
+        );
+
+        play.addEventListener("click", () => openPlayer(item));
+
+        const download = createLink(
+          "Download",
+          "fa-solid fa-download",
+          "button button-outline",
+          item.file
+        );
+        download.setAttribute("download", "");
+
+        actions.append(play, download);
+      } else {
+        const open = createLink(
+          item.type === "video" ? "Watch" : "Listen",
+          "fa-solid fa-arrow-up-right-from-square",
+          "button",
+          item.file
+        );
+        open.target = "_blank";
+        open.rel = "noopener noreferrer";
+
+        actions.appendChild(open);
+      }
+
+      card.append(top, category, title, description, meta, actions);
+
+      return card;
+    }
+
+    /* ---------- RENDER ---------- */
+
+    function updateCounts() {
+      const counts = { all: 0, pdf: 0, video: 0, audio: 0 };
+
+      resources.forEach((item) => {
+        if (matchesFilters(item, true)) {
+          counts.all++;
+          counts[item.type]++;
+        }
+      });
+
+      document.querySelectorAll("[data-count]").forEach((badge) => {
+        badge.textContent = counts[badge.dataset.count];
+      });
+    }
+
+    function render() {
+      const filtered = sortItems(
+        resources.filter((item) => matchesFilters(item, false))
+      );
+
+      updateCounts();
+
+      const shown = filtered.slice(0, state.visible);
+      const fragment = document.createDocumentFragment();
+
+      shown.forEach((item) => fragment.appendChild(createCard(item)));
+      grid.replaceChildren(fragment);
+
+      emptyState.hidden = filtered.length !== 0;
+      loadMore.hidden = filtered.length <= state.visible;
+
+      if (filtered.length === 0) {
+        resultsStatus.textContent = "No resources match your search.";
+      } else {
+        resultsStatus.textContent =
+          `Showing ${shown.length} of ${filtered.length} ` +
+          `${filtered.length === 1 ? "resource" : "resources"}.`;
+      }
+
+      searchClear.hidden = searchInput.value === "";
+    }
+
+    function resetPage() {
+      state.visible = PAGE_SIZE;
+      render();
+    }
+
+    /* ---------- EVENTS ---------- */
+
+    let searchTimer;
+
+    searchInput.addEventListener("input", () => {
+      clearTimeout(searchTimer);
+
+      searchTimer = setTimeout(() => {
+        state.query = searchInput.value;
+        resetPage();
+      }, 180);
+
+      searchClear.hidden = searchInput.value === "";
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      state.query = "";
+      searchInput.focus();
+      resetPage();
+    });
+
+    typeTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.type = tab.dataset.type;
+
+        typeTabs.forEach((other) => {
+          const active = other === tab;
+
+          other.classList.toggle("active", active);
+          other.setAttribute("aria-pressed", String(active));
+        });
+
+        resetPage();
+      });
+    });
+
+    categoryFilter.addEventListener("change", () => {
+      state.category = categoryFilter.value;
+      resetPage();
+    });
+
+    dateFilter.addEventListener("change", () => {
+      state.date = dateFilter.value;
+      resetPage();
+    });
+
+    sortFilter.addEventListener("change", () => {
+      state.sort = sortFilter.value;
+      resetPage();
+    });
+
+    loadMore.addEventListener("click", () => {
+      state.visible += PAGE_SIZE;
+      render();
+    });
+
+    function clearFilters() {
+      state.type = "all";
+      state.category = "all";
+      state.date = "all";
+      state.sort = "newest";
+      state.query = "";
+
+      searchInput.value = "";
+      categoryFilter.value = "all";
+      dateFilter.value = "all";
+      sortFilter.value = "newest";
+
+      typeTabs.forEach((tab) => {
+        const active = tab.dataset.type === "all";
+
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-pressed", String(active));
+      });
+
+      resetPage();
+    }
+
+    resetButton.addEventListener("click", clearFilters);
+    emptyReset.addEventListener("click", clearFilters);
+
+    /* ---------- PLAYER ---------- */
+
+    const dialog = document.getElementById("playerDialog");
+    const playerTitle = document.getElementById("playerTitle");
+    const playerBody = document.getElementById("playerBody");
+    const playerDescription = document.getElementById("playerDescription");
+    const playerClose = document.getElementById("playerClose");
+
+    let lastTrigger = null;
+
+    function openPlayer(item) {
+      lastTrigger = document.activeElement;
+
+      playerTitle.textContent = item.title;
+      playerDescription.textContent = item.description;
+
+      const media = document.createElement(
+        item.type === "video" ? "video" : "audio"
+      );
+
+      media.controls = true;
+      media.preload = "metadata";
+      media.src = item.file;
+
+      if (item.type === "video") {
+        media.setAttribute("playsinline", "");
+      }
+
+      playerBody.className =
+        item.type === "audio" ? "dialog-body dialog-audio" : "dialog-body";
+
+      playerBody.replaceChildren(media);
+
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
+
+      media.play().catch(() => {});
+    }
+
+    function closePlayer() {
+      playerBody.querySelectorAll("video, audio").forEach((media) => {
+        media.pause();
+        media.removeAttribute("src");
+        media.load();
+      });
+
+      playerBody.replaceChildren();
+
+      if (dialog.open) dialog.close();
+
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    playerClose.addEventListener("click", closePlayer);
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) closePlayer();
+    });
+
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closePlayer();
+    });
+
+    /* ---------- MOBILE SIDEBAR (same as homepage) ---------- */
+
+    const sidebar = document.getElementById("mobileSidebar");
+    const overlay = document.getElementById("overlay");
+    const hamburger = document.getElementById("hamburger");
+    const closeButton = document.getElementById("closeSidebar");
+    const mainToggle = document.getElementById("mainToggle");
+    const mainSubLinks = document.getElementById("mainSubLinks");
+
+    let previousBodyOverflow = "";
+
+    function openSidebar() {
+      previousBodyOverflow = document.body.style.overflow;
+
+      sidebar.inert = false;
+      sidebar.setAttribute("aria-hidden", "false");
+      sidebar.classList.add("open");
+
+      overlay.classList.add("show");
+      hamburger.setAttribute("aria-expanded", "true");
+
+      document.body.style.overflow = "hidden";
+      closeButton.focus();
+    }
+
+    function closeSidebar() {
+      if (!sidebar.classList.contains("open")) return;
+
+      hamburger.focus();
+
+      sidebar.classList.remove("open");
+      sidebar.setAttribute("aria-hidden", "true");
+      sidebar.inert = true;
+
+      overlay.classList.remove("show");
+      hamburger.setAttribute("aria-expanded", "false");
+
+      document.body.style.overflow = previousBodyOverflow;
+    }
+
+    hamburger.addEventListener("click", openSidebar);
+    closeButton.addEventListener("click", closeSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    sidebar.querySelectorAll("a").forEach((link) => {
+      if (link.id !== "mainToggle") {
+        link.addEventListener("click", closeSidebar);
+      }
+    });
+
+    mainToggle.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      const isOpen = mainSubLinks.classList.toggle("open");
+
+      mainToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!sidebar.classList.contains("open")) return;
+
+      if (event.key === "Escape") {
+        closeSidebar();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusableItems = Array.from(
+        sidebar.querySelectorAll("a[href], button:not([disabled])")
+      ).filter((element) => element.getClientRects().length > 0);
+
+      const firstItem = focusableItems[0];
+      const lastItem = focusableItems[focusableItems.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (
+        !event.shiftKey &&
+        document.activeElement === lastItem
+      ) {
+        event.preventDefault();
+        firstItem.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 960) {
+        closeSidebar();
+      }
+    });
+
+    /* ---------- SUBSCRIPTION CONFIGURATION CHECK ---------- */
+
+    const subscribeForm = document.getElementById("subscribeForm");
+    const subscribeMessage = document.getElementById("subscribeMessage");
+
+    subscribeForm.addEventListener("submit", (event) => {
+      const endpoint = subscribeForm.getAttribute("action");
+
+      if (!endpoint || endpoint.includes("PASTE_YOUR_APPS_SCRIPT")) {
+        event.preventDefault();
+
+        subscribeMessage.textContent =
+          "Subscriptions are not available yet. " +
+          "Your email has not been sent or saved.";
+      } else {
+        subscribeMessage.textContent = "";
+      }
+    });
+
+    subscribeForm.addEventListener("input", () => {
+      subscribeMessage.textContent = "";
+    });
+
+    /* ---------- START ---------- */
+
+    buildCategories();
+    render();
+  </script>
+</body>
+</html>
