@@ -1687,29 +1687,38 @@
 
     /* ---------- CLIENT AND PARTNER LOGOS (not links) ---------- */
 
-    function renderLogos(containerId, start, end, label) {
-      const container = document.getElementById(containerId);
-      const fragment = document.createDocumentFragment();
+function renderLogos(containerId, files, label) {
+  const container = document.getElementById(containerId);
+  const fragment = document.createDocumentFragment();
 
-      for (let number = start; number <= end; number++) {
-        const item = document.createElement("li");
-        item.className = "logo-card";
+  files.forEach((file, index) => {
+    const item = document.createElement("li");
+    item.className = "logo-card";
 
-        const image = document.createElement("img");
-        image.src = `${number}.png`;
-        image.alt = `${label} ${number - start + 1}`;
-        image.loading = "lazy";
-        image.decoding = "async";
+    const image = document.createElement("img");
+    image.src = file;
+    image.alt = `${label} ${index + 1}`;
+    image.loading = "lazy";
+    image.decoding = "async";
 
-        item.appendChild(image);
-        fragment.appendChild(item);
-      }
+    item.appendChild(image);
+    fragment.appendChild(item);
+  });
 
-      container.replaceChildren(fragment);
-    }
+  container.replaceChildren(fragment);
+}
 
-    renderLogos("clientGrid", ["100.jpg", "101.jpg", "102.jpg", "103.jpg", "104.jpg", "105.jpg", "106.jpg"], "Client");
-    renderLogos("partnerGrid", ["90.jpg", "91.jpg", "92.jpg", "93.jpg", "94.jpg", "95.jpg"], "Partner");
+renderLogos(
+  "clientGrid",
+  ["100.jpg", "101.jpg", "102.jpg", "103.jpg", "104.jpg", "105.jpg", "106.jpg"],
+  "Client"
+);
+
+renderLogos(
+  "partnerGrid",
+  ["90.jpg", "91.jpg", "92.jpg", "93.jpg", "94.jpg", "95.jpg"],
+  "Partner"
+);
 
     /* ---------- CATEGORY FILTERS ---------- */
 
